@@ -4,6 +4,8 @@ import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
 
+const phases = ['Gather', 'Log', 'Shape', 'Test', 'Finish', 'Launch']
+
 export default function InspireWire() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
@@ -22,6 +24,9 @@ export default function InspireWire() {
     visible: { opacity: 1, y: 0 },
   }
 
+  const linkClass =
+    'inline-flex items-center gap-2 font-medium underline-offset-4 hover:underline'
+
   return (
     <section id="inspirewire" className="py-32 px-6" ref={ref}>
       <div className="max-w-7xl mx-auto">
@@ -32,48 +37,49 @@ export default function InspireWire() {
           className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start"
         >
           <div className="space-y-10">
-            <motion.p
-              variants={itemVariants}
-              className="text-accent text-sm font-semibold tracking-widest uppercase"
-            >
-              Lucid Dreaming™
-            </motion.p>
+            <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3">
+              <span className="text-sm font-semibold tracking-widest uppercase">
+                !nSpireWIRE | Story Pipeline
+              </span>
+              <span className="inline-block rounded-full border px-3 py-1 text-xs font-medium tracking-widest uppercase">
+                In Development
+              </span>
+            </motion.div>
 
             <motion.h2
               variants={itemVariants}
               className="font-serif font-semibold text-5xl lg:text-6xl leading-tight tracking-tight"
             >
-              How does an art form rooted in human truth embrace technology built on artificial intelligence?
+              We bring the tools. You bring the spark.
             </motion.h2>
 
             <div className="space-y-4">
-              <motion.p
-                variants={itemVariants}
-                className="text-muted leading-[1.65] max-w-2xl"
-              >
-                By treating AI not as the storyteller — but as the tool. LUCID DREAMING™ blends human creativity, editorial judgment, and custom AI workflows to reconstruct memory, testimony, evidence, and uncertainty.
+              <motion.p variants={itemVariants} className="text-muted leading-[1.65] max-w-2xl">
+                !nSpireWIRE builds AI-powered tools designed to amplify human creativity, not replace it.
               </motion.p>
 
-              <motion.p
-                variants={itemVariants}
-                className="text-muted leading-[1.65] max-w-2xl"
-              >
-                Built for true crime, documentary, and premium non-fiction storytelling, our process transforms fragmented source material into emotionally powerful, broadcast-ready recreations designed to live inside real stories — not compete with them.
+              <motion.p variants={itemVariants} className="text-muted leading-[1.65] max-w-2xl">
+                Built by an industry professional for executive producers, development executives and story producers, Story Pipeline tackles a fundamental industry challenge: how do you accelerate story development and get from concept to pitch faster without compromising creative integrity?
               </motion.p>
             </div>
 
-            <motion.div variants={itemVariants} className="space-y-4">
-              <p className="text-accent text-xs font-medium tracking-widest uppercase">
-                The Framework
+            <motion.div variants={itemVariants}>
+              <p className="text-xs font-medium tracking-widest uppercase mb-4">
+                Six phases
               </p>
-              <p className="text-muted leading-[1.65] max-w-2xl">
-                Every recreation is categorized by narrative intent and evidentiary status:{' '}
-                <span className="bg-[#F5F0E8] text-fg rounded-full px-2.5 py-0.5 text-xs font-medium tracking-wide">Factual</span>
-                {', '}
-                <span className="bg-[#F5F0E8] text-fg rounded-full px-2.5 py-0.5 text-xs font-medium tracking-wide">Memory / Subjective</span>
-                {', or '}
-                <span className="bg-[#F5F0E8] text-fg rounded-full px-2.5 py-0.5 text-xs font-medium tracking-wide">Speculative</span>
-                {'. Because in true crime and non-scripted storytelling: how you recreate matters.'}
+              <ol className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                {phases.map((phase, i) => (
+                  <li
+                    key={phase}
+                    className="bg-surface rounded-2xl border border-muted/20 p-5 space-y-1"
+                  >
+                    <p className="text-muted text-sm">{i + 1}</p>
+                    <p className="font-serif font-semibold text-xl leading-tight">{phase}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="text-muted leading-[1.65] max-w-2xl mt-6">
+                Integrated phases. One continuous creative workflow. AI suggests. You decide.
               </p>
             </motion.div>
 
@@ -82,7 +88,7 @@ export default function InspireWire() {
               href="https://inspirewire.me"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-accent hover:text-fg transition-colors duration-200 font-medium"
+              className={linkClass}
             >
               <span>Visit inspirewire.me</span>
               <span aria-hidden="true">→</span>
@@ -92,7 +98,7 @@ export default function InspireWire() {
           <div className="space-y-10">
             <motion.p
               variants={itemVariants}
-              className="text-accent text-sm font-semibold tracking-widest uppercase"
+              className="text-sm font-semibold tracking-widest uppercase"
             >
               Innovation + Integrity
             </motion.p>
@@ -104,21 +110,29 @@ export default function InspireWire() {
               Innovation means nothing if the integrity of the art is left behind.
             </motion.h3>
 
-            <motion.p
-              variants={itemVariants}
-              className="text-lg leading-relaxed"
-            >
-              Platform-agnostic. Technology-agnostic. We assemble the best AI tools and human artistry for each project — at 60–80% less than traditional recreation budgets. No actors. No sets. No B-unit crews. Just broadcast-ready scenes, delivered in days.
+            <motion.p variants={itemVariants} className="text-lg leading-relaxed">
+              Story Pipeline harnesses AI to uncover hidden connections, surface storytelling opportunities and unlock the creative potential within your material — while keeping you in creative control.
             </motion.p>
 
-            <motion.a
-              variants={itemVariants}
-              href="mailto:craig@inspirewire.me"
-              className="inline-flex items-center gap-2 text-accent hover:text-fg transition-colors duration-200 font-medium"
-            >
-              <span>craig@inspirewire.me</span>
-              <span aria-hidden="true">→</span>
-            </motion.a>
+            <motion.p variants={itemVariants} className="text-muted leading-[1.65] max-w-2xl">
+              Story Pipeline is currently in development, with an initial focus on true-crime storytelling and ambitions that extend across unscripted entertainment.
+            </motion.p>
+
+            <motion.div variants={itemVariants} className="flex flex-col items-start gap-3.5">
+              <a
+                href="https://inspirewire.me/#launch"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                <span>Be first to know when Story Pipeline launches</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="mailto:craig@inspirewire.me" className={linkClass}>
+                <span>craig@inspirewire.me</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </motion.div>
           </div>
         </motion.div>
       </div>
