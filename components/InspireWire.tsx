@@ -79,7 +79,7 @@ export default function InspireWire() {
                 ))}
               </ol>
               <p className="text-muted leading-[1.65] max-w-2xl mt-6">
-                Integrated phases. One continuous creative workflow. AI suggests. You decide.
+                Integrated phases. One continuous creative workflow. AI suggests. You decide. !nSpireWIRE SP is designed so that your finished episodes shape how it drafts the next one, with every lesson yours to keep or strike.
               </p>
             </motion.div>
 
